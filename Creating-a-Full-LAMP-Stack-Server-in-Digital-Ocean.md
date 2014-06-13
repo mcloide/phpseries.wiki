@@ -105,7 +105,32 @@ root@domain-srvr-02:~# sudo service apache2 restart
 
 Still in doubt, there is a lot of little troubleshooting tips here in this article: [How to install LAMP on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu)
 
+### Configuring Apache and your servers
+
+Honestly using FTP is a thing from the past even knowing that it will have situations where you will require FTP to send files, but for now, let's use GIT and Composer.
+
+If you don't have an account with [GitHub](http://www.github.com) yet, create one. It will give you the option to create free public repositories. Git is not hard to understand but to get you quick-start read this article: [Open Source with GIT and GitHub](http://www.lornajane.net/posts/2012/do-open-source-with-git-and-github).
+
+
+
+
+## STOP and create a snapshot
+
+This is a must do. Every thing you have done till now was to create a full LAMP stack server and it is functioning with your sites all setup so now, ```stop``` and create snapshot. For that you will require to shutdown the server. To shutdown the server do the following command:
+
+```
+root@domain-srvr-02:~# sudo shutdown -h now
+```
+
+You will know that the server has stopped because the snapshot function from Digital Ocean will now be available. Create a snapshot and move forward.
+
 ## Instal iRedMail
 
 You could simply install ```Postfix``` but configuring all that is related to it and making it use ```MySQL``` can be a real pain, so instead of complicating things, use iRedMail that will provide you, among some other things, an interface to create emails and add domains for the emails and an interface for ```RoundCube```.
+
+Before we start  installing iRedMail the 1st thing we need to do is to look for the current release for it and for that we will go to [iRedMail.org](http://iredmail.org/download.html). The current released used for this article is the iRedMail-0.8.7 so use it as reference but don't forget to rename the commands with your current release.
+
+1st Let's download and extract iRedMail:
+
+```
 
