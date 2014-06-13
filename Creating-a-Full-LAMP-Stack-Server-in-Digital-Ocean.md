@@ -1,6 +1,6 @@
 Creating a droplet and making it your server in Digital Ocean requires time and most of the times it requires a lot of searching. In this article I will be showing how to create a LAMP Server, install iRedMail and setup Wordpress to use SSH as a FTP option.
 
-## 1st - Create your droplet
+## Create your droplet
 
 I'm using [Digital Ocean](https://www.digitalocean.com/?refcode=e9bbe1bb8c6a) as my main server provider. It supports a full VPS (virtual private server) and it's price is as low as a shared server. The best of it is that you can set-it-up in the way that you need.
 
@@ -8,7 +8,7 @@ If you haven't signed up to [Digital Ocean](https://www.digitalocean.com/?refcod
 
 There are a few more steps to create your droplet so use this article as reference: [How to Create Your First Digital Ocean Droplet VPS](https://www.digitalocean.com/community/tutorials/how-to-create-your-first-digitalocean-droplet-virtual-server)
 
-## 2nd - SSH to your server
+## Setting up your server
 
 From now on most of your actions will be done on the droplet just created and for that you will need to SSH into your droplet.
 
@@ -20,3 +20,68 @@ To SSH to your droplet do:
 ssh -l root [YOUR_DROPLET_IP_ADDRESS]
 ```
 It will log you in as a root and it will ask for your password.
+
+Now let's start by installing the LAMP server (Apache, MySQL and PHP).
+
+### Install Apache
+
+Enter the following commands in order:
+
+```
+root@domain-srvr-02:~# sudo apt-get update
+root@domain-srvr-02:~# sudo apt-get install apache2
+```
+Apache will start to be installed and it is done we can check it by simply running the command:
+
+```
+root@domain-srvr-02:~# service apache2 status
+```
+
+It should return: ``` * apache2 is running ````
+
+### Install MySQL
+
+```
+root@domain-srvr-02:~# sudo apt-get install mysql-server libapache2-mod-auth-mysql php5-mysql
+```
+
+Even knowing that is very easy to reset the root password if you miss it during the setup, set-it-up at this moment. It will help you to avoid some steps afterwards.
+
+Now let's activate MySQL
+
+```
+root@domain-srvr-02:~# sudo mysql_install_db
+```
+
+And once that step is done, run the secure installation from MySQL
+
+```
+root@domain-srvr-02:~# sudo /usr/bin/mysql_secure_installation
+```
+
+### Instal PHP
+
+```
+root@domain-srvr-02:~# sudo apt-get install php5 libapache2-mod-php5 php5-mcrypt php5-curl php5-gd php5-mysql
+```
+
+Answer ```YES``` two times for the questions that PHP will do and it will install itself.
+
+The next step is to enable ```PHP``` for ```Apache``` but before that, let's take a small look on how ```vi`` works. This will help on editing all the configurations that is required to be done.
+
+### VI quick guide
+
+All can be seen on the cheat-sheet bellow but here is a small list of commands that you really need to know:
+
+```
+esc - will return to the non-editing mode / menu
+i - will enter in edit mode
+esc + :wq - will write and quit
+esc + :q! - will quit without any changes (forced)
+esc + :q - will quit (it will ask you if you have changes)
+/search_term will try to find the first search term matching that
+```
+Either way here is a full cheat-sheet that you can use: [SmashMagazine.com - VI Help](http://www.smashingmagazine.com/wp-content/uploads/2010/05/VI-Help-Sheet-01-large2.jpg)
+
+
+
