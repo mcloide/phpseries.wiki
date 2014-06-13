@@ -86,7 +86,7 @@ Either way here is a full cheat-sheet that you can use: [SmashMagazine.com - VI 
 Now that you know vi, let's edit our 1st config file:
 
 ```
-sudo vi /etc/apache2/mods-enabled/dir.conf
+root@domain-srvr-02:~# sudo vi /etc/apache2/mods-enabled/dir.conf
 ```
 
 The index.php is out of order on the file so all we need to do is to move it to the 1st item to be checked. This is how it will look:
@@ -97,3 +97,10 @@ The index.php is out of order on the file so all we need to do is to move it to 
 </IfModule>
 ```
 
+To finalize the PHP and MySQL installation restart the apache server:
+
+```
+root@domain-srvr-02:~# sudo service apache2 restart
+```
+
+Still in doubt, there is a lot of little troubleshooting tips here in this article: [How to install LAMP on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu)
