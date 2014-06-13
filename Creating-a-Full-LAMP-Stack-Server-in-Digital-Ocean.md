@@ -107,5 +107,5 @@ Still in doubt, there is a lot of little troubleshooting tips here in this artic
 
 ## Instal iRedMail
 
-You could simply install ```Postfix``` but configuring all that is related to it and making it use ```MySQL`` can be a real pain, so instead of complicating things, use iRedMail that will provide you, among some other things, an interface to create emails and add domains for the emails and an interface for ```RoundCube```.
+You could simply install ```Postfix``` but configuring all that is related to it and making it use ```MySQL``` can be a real pain, so instead of complicating things, use iRedMail that will provide you, among some other things, an interface to create emails and add domains for the emails and an interface for ```RoundCube```.
 
