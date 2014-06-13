@@ -1,6 +1,6 @@
 Creating a droplet and making it your server in Digital Ocean requires time and most of the times it requires a lot of searching. In this article I will be showing how to create a LAMP Server, install iRedMail and setup Wordpress to use SSH as a FTP option.
 
-# 1st - Create your droptlet
+## 1st - Create your droptlet
 
 I'm using [Digital Ocean](https://www.digitalocean.com/?refcode=e9bbe1bb8c6a) as my main server provider. It supports a full VPS (virtual private server) and it's price is as low as a shared server. The best of it is that you can set-it-up in the way that you need.
 
@@ -8,5 +8,5 @@ If you haven't signed up to [Digital Ocean](https://www.digitalocean.com/?refcod
 
 There are a few more steps to create your droplet so use this article as reference: [How to Create Your First Digital Ocean Droplet VPS](https://www.digitalocean.com/community/tutorials/how-to-create-your-first-digitalocean-droplet-virtual-server)
 
-# 2nd - SSH to your server
+## 2nd - SSH to your server
 
