@@ -111,8 +111,84 @@ Honestly using FTP is a thing from the past even knowing that it will have situa
 
 If you don't have an account with [GitHub](http://www.github.com) yet, create one. It will give you the option to create free public repositories. Git is not hard to understand but to get you quick-start read this article: [Open Source with GIT and GitHub](http://www.lornajane.net/posts/2012/do-open-source-with-git-and-github).
 
+I will not explain how git works since it is very well explained on Lorna's post but from now on I will assume that you are using GIT to put your repositories into the server.
 
+Enter the apache directory where the sites will be hosted and clone your site using it as domain. For example:
 
+```
+root@domain-srvr-02:~# cd /var/www
+root@domain-srvr-02:/var/www# git clone git@github.com:YOURGITUSER/YOURGITREPOSITORY.git yourdomain.com
+```
+
+After a few seconds you should have all your files into ```yourdomain.com```.
+
+Now, to simplify things, let's create a symbolic link to the newly cloned repo.
+
+```
+root@domain-srvr-02:/var/www# ln -s /var/www/yourdomain.com /var/www/www.yourdomain.com
+```
+
+## Edit Hosts
+
+Again, using vi, let's edit a file.
+
+```
+root@domain-srvr-02:/var/www# sudo vi /etc/hosts
+```
+
+Add the following before ```# The following lines are desirable for IPv6 capable hosts```
+
+```
+127.0.0.1 yourdomain.com www.yourdomain.com
+```
+
+### Wordpress
+
+If you want to install Wordpress, there is a easier way than downloading it all. We will use [composer](https://getcomposer.org/doc/00-intro.md) to install the latest version. I'm using the most used one from [Packagist.org](https://packagist.org/packages/johnpbloch/wordpress).
+
+Create a new directory under /var/www
+
+```
+root@domain-srvr-02:/var/www# mkdir wordpress
+root@domain-srvr-02:/var/www# cd wordpress
+root@domain-srvr-02:/var/www/wordpress# vi composer.json
+```
+
+Add the following code to the composer.json file:
+
+```
+{
+    "require": {
+	"johnpbloch/wordpress": "dev-master"
+    }
+}
+```
+
+Now install composer. Is pretty easy just do the following:
+
+```
+root@domain-srvr-02:/var/www/wordpress# curl -sS https://getcomposer.org/installer | php
+root@domain-srvr-02:/var/www/wordpress# mv composer.phar /usr/local/bin/composer
+root@domain-srvr-02:/var/www/wordpress# composer install
+```
+
+Composer will automatically download and setup the files for Wordpress but to finalize the installation we need to create symbolic links to tell apache that that Wordpress installation is actually a working domain.
+
+```
+root@domain-srvr-02:/var/www/wordpress# cd ..
+root@domain-srvr-02:/var/www# ln -s /var/www/wordpress/wordpress /var/www/yourdomain.com
+root@domain-srvr-02:/var/www# ln -s /var/www/wordpress/wordpress /var/www/www.yourdomain.com
+```
+
+### Enabling sites in Apache
+
+We have almost everything setup to make it work. Now it is time to enable the sites in Apache.
+
+* config for apache here
+
+## Adding your domain in the DNS list
+
+* how to add  your domain on dns list on digital ocean
 
 ## STOP and create a snapshot
 
