@@ -83,5 +83,17 @@ esc + :q - will quit (it will ask you if you have changes)
 ```
 Either way here is a full cheat-sheet that you can use: [SmashMagazine.com - VI Help](http://www.smashingmagazine.com/wp-content/uploads/2010/05/VI-Help-Sheet-01-large2.jpg)
 
+Now that you know vi, let's edit our 1st config file:
 
+```
+sudo vi /etc/apache2/mods-enabled/dir.conf
+```
+
+The index.php is out of order on the file so all we need to do is to move it to the 1st item to be checked. This is how it will look:
+
+```
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.html index.cgi index.pl index.php index.xhtml index.htm
+</IfModule>
+```
 
