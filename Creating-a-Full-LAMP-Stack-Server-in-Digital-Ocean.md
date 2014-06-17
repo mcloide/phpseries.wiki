@@ -62,7 +62,7 @@ root@domain-srvr-02:~# sudo /usr/bin/mysql_secure_installation
 ### Instal PHP
 
 ```
-root@domain-srvr-02:~# sudo apt-get install php5 libapache2-mod-php5 php5-mcrypt php5-curl php5-gd php5-mysql
+root@domain-srvr-02:~# sudo apt-get install php5 libapache2-mod-php5 php5-mcrypt php5-curl php5-gd php5-mysql php5-dev libssh2-1-dev libssh2-php
 ```
 
 Answer ```YES``` two times for the questions that PHP will do and it will install itself.
@@ -184,7 +184,75 @@ root@domain-srvr-02:/var/www# ln -s /var/www/wordpress/wordpress /var/www/www.yo
 
 So far very similar to install an site with Github, but we still need to configure it so it can work with an SSH install for themes and plugins instead of FTP.
 
+To allow themes and plugins install on the Wordpress site we need to setup the SSH user / keys. So follow the commands:
 
+```
+sudo adduser wp-user
+cd cd /var/www/wordpress/wordpress
+sudo chown -R wp-user:wp-user *
+```
+
+This will jail the wp-user into the /var/www/wordpress/wordpress directory. This means that this is the only area of the server that he will have access to.
+
+Now let's create a set of encryption keys for this user:
+
+```
+sudo su - wp-user
+ssh-keygen -t rsa -b 4096
+```
+
+You will be asked a few questions, just press enter till the end and it will create a id_rsa / id_rsa.pub set of keys. Logoff from that user account.
+
+```
+exit
+```
+
+Now let's set file permissions and create the key that wordpress will have access to.
+
+```
+sudo chown wp-user:wp-user /home/wp-user/.ssh/
+sudo chmod 0700 /home/wp-user/.ssh/
+sudo cp /home/wp-user/id_rsa.pub /home/wp-user/.ssh/authorized_keys
+sudo chown wp-user:wp-user /home/wp-user/.ssh/authorized_keys
+sudo chmod 0644 /home/wp-user/.ssh/authorized_keys
+```
+
+Since these keys will only be used for logging in from within the WordPress site, which is on the same computer, we can restrict the login to this server:
+
+```
+sudo vi /home/wp-user/.ssh/authorized_keys
+```
+
+Before everything add:
+
+```
+from="127.0.0.1"
+```
+
+Save and close the file.
+
+To finalize we will add the SSH key set on the wp-config file and restart apache.
+
+```
+vi /var/www/wordpress/wordpress/wp-config.php
+```
+
+In the end of the file add:
+
+```
+define('FS_METHOD','direct');
+define('FTP_PUBKEY','/home/wp-user/.ssh/id_rsa.pub');
+define('FTP_PRIKEY','/home/wp-user/.ssh/id_rsa');
+define('FTP_USER','wp-user');
+define('FTP_PASS','');
+define('FTP_HOST','127.0.0.1:22');
+```
+
+Save and close and restart apache:
+
+```
+sudo service apache2 restart
+```
 
 ### Enabling sites in Apache
 
