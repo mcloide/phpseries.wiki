@@ -254,15 +254,89 @@ Save and close and restart apache:
 sudo service apache2 restart
 ```
 
+Reference for the Wordpress secure config: [how to configure secure updates and installations in wordpress](https://www.digitalocean.com/community/tutorials/how-to-configure-secure-updates-and-installations-in-wordpress-on-ubuntu)
+
 ### Enabling sites in Apache
 
 We have almost everything setup to make it work. Now it is time to enable the sites in Apache.
 
-* config for apache here
+Apache provides a good Virtual Host config which allows us to have multiple sites within a unique server but for that to work we will need to enable a couple of modules and that is pretty simple, just do a symbolic link.
+
+```
+ln -s /etc/apache2/mods-available/ssl.conf /etc/apache2/mods-enabled/ssl.conf
+ln -s /etc/apache2/mods-available/ssl.load /etc/apache2/mods-enabled/ssl.load
+ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enabled/vhost_alias.load
+```
+Edit your default config ```000-default.conf``` for the server and change it to this:
+
+```
+vi /etc/apache2/sites-available/000-default.conf
+```
+
+And replace all for:
+
+```
+<VirtualHost *:80>
+  ServerName %0
+  ServerAlias *.%0
+
+  VirtualDocumentRoot /var/www/%0
+
+  <Directory "/var/www/%0">
+    Options +FollowSymLinks -Indexes
+    AllowOverride All
+  </Directory>
+</VirtualHost>
+```
+If you want you can do a backup of the original file by simply copying it with another name:
+
+```
+cp 000-default.conf 000-default.conf.bak
+```
+
+We will do almost the same for the SSL version of it:
+
+```
+vi /etc/apache2/sites-available/default-ssl.conf
+```
+
+And replace:
+
+```
+<VirtualHost *:443>
+  VirtualDocumentRoot /var/www/%0
+  ServerName %0
+  ServerAlias *.%0
+
+  SSLEngine On
+  SSLCertificateFile /etc/apache2/ssl/server.crt
+  SSLCertificateKeyFile /etc/apache2/ssl/server.key
+  SSLCipherSuite ALL:-ADH:HIGH:MEDIUM:-LOW:-SSLv2:-EXP
+
+  SetEnvIf X-Forwarded-Proto https HTTPS=1
+  SetEnvIf User-Agent ".*MSIE.*" nokeepalive ssl-unclean-shutdown
+
+  <Directory "/var/www/%0">
+    Options +FollowSymLinks -Indexes
+    AllowOverride All
+  </Directory>
+</VirtualHost>
+```
+
+Save and close and restart apache.
+
 
 ## Adding your domain in the DNS list
 
-* how to add  your domain on dns list on digital ocean
+Adding your domain from on the DNS list can be done from the Digital Ocean dashboard but after it is added you will need to add, for now, one more record:
+
+Create a new record for your domain for the type ```CNAME```.
+
+On this record set it as ```www``` that will point to ```@```.
+
+Save it and wait for the DNS to propagate. This will create an alias from www.yourdomain.com to your main ip for that domain. In another words this means that your www.yourdomain.com will work.
+
+We will do a couple more of this records after iRedMail is installed.
 
 ## STOP and create a snapshot
 
