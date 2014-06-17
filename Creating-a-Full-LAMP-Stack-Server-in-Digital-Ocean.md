@@ -144,6 +144,8 @@ Add the following before ```# The following lines are desirable for IPv6 capable
 
 ### Wordpress
 
+If you will not install wordpress, skip this step completely.
+
 If you want to install Wordpress, there is a easier way than downloading it all. We will use [composer](https://getcomposer.org/doc/00-intro.md) to install the latest version. I'm using the most used one from [Packagist.org](https://packagist.org/packages/johnpbloch/wordpress).
 
 Create a new directory under /var/www
@@ -179,6 +181,10 @@ root@domain-srvr-02:/var/www/wordpress# cd ..
 root@domain-srvr-02:/var/www# ln -s /var/www/wordpress/wordpress /var/www/yourdomain.com
 root@domain-srvr-02:/var/www# ln -s /var/www/wordpress/wordpress /var/www/www.yourdomain.com
 ```
+
+So far very similar to install an site with Github, but we still need to configure it so it can work with an SSH install for themes and plugins instead of FTP.
+
+
 
 ### Enabling sites in Apache
 
