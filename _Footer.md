@@ -1,0 +1,1 @@
+Become a code ninja! Learn PHP - [PHP Series - Beginner Edition](http://www.phpseries.com)
