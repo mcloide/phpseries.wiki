@@ -416,5 +416,14 @@ name: dkim_domainkey
 text: "v=DKIM; p=A_WHOLE_BUNCH_OF_CHARS_NUMBERS_BASE_512_ENCODE"
 ```
 
-Save it and now let's configure the SSL for the iRedMailServer.
+One step further would be setting up a valid certificate for your server so when your users login into the mail they don't see that invalid certificate message.
+
+There is a good explanation on this article that goes a bit more in details of how to do that: [How to Install iRedMail on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-iredmail-on-ubuntu-12-04-x64)
+
+As a last step, restart apache.
+
+```
+sudo service apache2 restart
+```
+
 
