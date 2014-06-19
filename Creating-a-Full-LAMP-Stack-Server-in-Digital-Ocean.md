@@ -357,4 +357,64 @@ Before we start  installing iRedMail the 1st thing we need to do is to look for 
 1st Let's download and extract iRedMail:
 
 ```
+wget https://bitbucket.org/zhb/iredmail/downloads/iRedMail-0.8.7.tar.bz2
+tar jxvf iRedMail-0.8.7.tar.bz2
+cd iRedMail-0.8.7
+```
+
+Before we start the installation let's set the hostname for iRedMail.
+
+```
+hostname yourdomain.com
+```
+
+Now let's start the installation:
+
+```
+bash iRedMail.sh
+```
+
+For the next screens, until selecting a ```database``` hit enter for all and if it asks for hostname, enter yourdomain.com (or the domain that will be the main one associated with the email server). When you get to the database selection screen, select MySQL (hit space to select it - will show a *) and then hit enter for next.
+
+On the ```package selection``` page yo don't need to select ```phpMyAdmin```, ```Fail2Ban``` and the anti-virus one (If you select anti-virus make sure that your droplet have more than 2GB's).
+
+Now that everything is all set and done, reboot the droplet:
+
+```
+sudo shutdown -r now
+```
+
+Before moving forth with the configuration we need to create the ```A``` records for the domain so the email work.
+
+On your Digital Ocean Account dashboard select the domain from the ```DNS``` menu and add a new ```MX``` record. Add these values for the record:
+
+```
+hostname: yourdomain.com
+priority: 0
+```
+
+The next step is to add a new ```TXT``` record and we will use the following configuration for this:
+
+```
+name: @
+text: "v=spf1 ip4:IP_ADDRESS -all"
+```
+
+Where ```IP_ADDRESS``` is the IP address from your droplet. You can find this number by simply looking at the ```@``` record on your domain DNS.
+
+All of the installation notes and logs can be found in iRedMail.tips file ( ~/iRedMail-0.8.7/iRedMail.tips). Here you will have information on passwords, SSL certificate locations, and DKIM records and to complete our installation we need to copy the DKIM information to our DNS as another TXT record type. For that do:
+
+```
+cd ~/iRedMail-0.8.7
+vi iRedMail.tips
+```
+
+You will need to find a copy the portion of your DKIM from that file so we can add it on the TXT record. When you add the record you will enter:
+
+```
+name: dkim_domainkey
+text: "v=DKIM; p=A_WHOLE_BUNCH_OF_CHARS_NUMBERS_BASE_512_ENCODE"
+```
+
+Save it and now let's configure the SSL for the iRedMailServer.
 
