@@ -266,6 +266,11 @@ Apache provides a good Virtual Host config which allows us to have multiple site
 ln -s /etc/apache2/mods-available/ssl.conf /etc/apache2/mods-enabled/ssl.conf
 ln -s /etc/apache2/mods-available/ssl.load /etc/apache2/mods-enabled/ssl.load
 ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enabled/vhost_alias.load
+ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/rewrite.load
+
+sudo a2enmod rewrite
+sudo a2enmod ssl
+sudo a2enmod vhost_alias
 ```
 Edit your default config ```000-default.conf``` for the server and change it to this:
 
