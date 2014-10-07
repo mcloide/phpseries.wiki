@@ -105,6 +105,11 @@ root@domain-srvr-02:~# sudo service apache2 restart
 
 Still in doubt, there is a lot of little troubleshooting tips here in this article: [How to install LAMP on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu)
 
+### Creating a Self Signed Certificate
+I will not explain how to do this because the article below explains way better than I ever could. Read the article and follow instructions. It is as simple as it can be.
+
+[Creating a Self Signed Certificate in Ubuntu](https://help.ubuntu.com/12.04/serverguide/certificates-and-security.html)
+
 ### Configuring Apache and your servers
 
 Honestly using FTP is a thing from the past even knowing that it will have situations where you will require FTP to send files, but for now, let's use GIT and Composer.
